@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Selection Sort - Truco</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    canvas { border: 1px solid black; margin-top: 20px; }
+  </style>
+</head>
+<body>
+<h2>Selection Sort - Baralho de Truco</h2>
+<canvas id="canvas" width="600" height="200"></canvas>
+<script>
+let cartas = [
+  { nome: "3 de Espadas", valor: 10 },
+  { nome: "4 de Copas", valor: 1 },
+  { nome: "7 de Ouros", valor: 4 },
+  { nome: "A de Paus", valor: 8 },
+  { nome: "2 de Copas", valor: 9 }
+];
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function desenharCartas(array, highlightIndex) {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  array.forEach((carta, idx) => {
+    ctx.fillStyle = (idx === highlightIndex) ? "red" : "black";
+    ctx.fillText(`${carta.nome}`, 50 + idx*100, 100);
+  });
+}
+
+async function selectionSort(array) {
+  for (let i = 0; i < array.length - 1; i++) {
+    let minIndex = i;
+    for (let j = i + 1; j < array.length; j++) {
+      if (array[j].valor < array[minIndex].valor) {
+        minIndex = j;
+      }
+    }
+    [array[i], array[minIndex]] = [array[minIndex], array[i]];
+    desenharCartas(array, i);
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+  desenharCartas(array, -1);
+}
+
+selectionSort(cartas);
+</script>
+</body>
+</html>
